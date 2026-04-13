@@ -1,0 +1,27 @@
+# File storage backup target configuration
+# Place this file in /etc/snapman/conf.d/file-storage.yaml
+
+name: file-storage
+path: /var/mnt/storage/storage-001/file-storage
+
+# Optional: Timeout for entire target processing (default: 30s)
+# timeout: 60s
+
+# Optional: Override snapshot directory for this target
+# If not specified, uses global snapshot_dir from config.yaml
+# If that's also not specified, defaults to <parent-dir>/.snapshots
+# snapshot_dir: /custom/snapshots/file-storage
+
+retention:
+  daily: 7
+  monthly: 12
+
+# Note: If file-storage contains nested BTRFS subvolumes (e.g., media/user1),
+# those will NOT be included in this snapshot (they appear as empty mountpoints).
+# To snapshot nested subvolumes, create separate target entries:
+#
+# - name: file-storage-user1
+#   path: /var/mnt/storage/storage-001/file-storage/media/user1
+#   retention:
+#     daily: 7
+#     monthly: 12

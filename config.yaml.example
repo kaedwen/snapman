@@ -1,0 +1,11 @@
+# snapman base configuration
+# Place this file at /etc/snapman/config.yaml
+# Target configurations go in /etc/snapman/conf.d/*.yaml
+
+# Global snapshot directory (optional)
+# If set, applies to all targets that don't specify their own snapshot_dir
+# If omitted, each target uses <parent-dir-of-target>/.snapshots
+#
+# Example: If set to /var/mnt/storage/storage-001/.snapshots,
+#          all targets without their own snapshot_dir will use this location
+snapshot_dir: /var/mnt/storage/storage-001/.snapshots

@@ -1,0 +1,10 @@
+# Seafile backup target configuration
+# Place this file in /etc/snapman/conf.d/seafile.yaml
+# Note: snapshot_dir is optional - if not specified in config.yaml,
+#       it defaults to the parent directory of the first target + /.snapshots
+
+name: seafile
+path: /var/mnt/storage/storage-001/seafile-storage
+retention:
+  daily: 7
+  monthly: 12

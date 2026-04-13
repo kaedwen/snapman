@@ -1,0 +1,33 @@
+# MariaDB backup target configuration
+# Place this file in /etc/snapman/conf.d/mariadb.yaml
+
+name: mariadb
+path: /var/mnt/storage/storage-001/mariadb-storage
+
+# Optional: Timeout for entire target processing (default: 30s)
+# Includes pre-exec, snapshot creation, post-exec, and retention
+timeout: 60s
+
+pre_exec:
+  # Start async FLUSH TABLES WITH READ LOCK
+  # The lock stays active until the process is killed in cleanup
+  # MYSQL_PWD is passed via -e flag to the container
+  - type: podman
+    command: exec
+    args:
+      - mariadb
+      - mysql
+      - "-e"
+      - "FLUSH TABLES WITH READ LOCK; SELECT SLEEP(10);"
+    env:
+      MYSQL_PWD: changeme  # MySQL reads password from this env variable
+    async: true
+
+# No post_exec needed!
+# The btrfs snapshot command is synchronous and returns only when complete.
+# The async lock is automatically killed during cleanup after snapshot is done.
+
+retention:
+  daily: 7
+  monthly: 12
+

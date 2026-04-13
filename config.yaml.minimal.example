@@ -1,0 +1,17 @@
+# snapman minimal configuration example
+# Place this file at /etc/snapman/config.yaml
+# Target configurations go in /etc/snapman/conf.d/*.yaml
+
+# snapshot_dir is OPTIONAL!
+# If omitted globally AND not set per-target, each target will use:
+#   <parent-dir-of-that-target>/.snapshots
+#
+# For example:
+#   Target path: /var/mnt/storage/storage-001/mariadb-storage
+#   Auto default: /var/mnt/storage/storage-001/.snapshots
+#
+#   Target path: /data/seafile-storage
+#   Auto default: /data/.snapshots
+
+# You can explicitly set a global default for all targets:
+# snapshot_dir: /var/mnt/storage/storage-001/.snapshots
